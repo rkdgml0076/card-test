@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">카드번호 테스트</string>
+    <string name="service_desc">카드번호 테스트</string>
+    <string name="aid_group">테스트 카드</string>
+</resources>
