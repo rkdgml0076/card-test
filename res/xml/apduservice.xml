@@ -4,7 +4,7 @@
     android:requireDeviceUnlock="false">
     <aid-group android:description="@string/aid_group" android:category="other">
         <aid-filter android:name="A0000004520001" />
-        <aid-filter android:name="D4100000030001" />
-        <aid-filter android:name="D4100000140001" />
+        <aid-filter android:name="D4100000030001" /> <!-- 54 티머니 AID 하드 코딩 -->
+        <aid-filter android:name="D4100000140001" /> <!-- 43 캐시비 AID 하드 코딩 -->
     </aid-group>
 </host-apdu-service>

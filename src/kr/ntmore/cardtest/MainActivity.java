@@ -133,13 +133,13 @@ public class MainActivity extends Activity {
         type43.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseType(0x43);
+                chooseType(0x43); // 43 캐시비 하드 코딩
             }
         });
         type54.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseType(0x54);
+                chooseType(0x54); // 54 티머니 하드 코딩
             }
         });
         resetAid = (Button) findViewById(R.id.resetAid);
@@ -489,7 +489,7 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 30) {
                 if (enabled) {
                     emulation.registerAidsForService(serviceName(), CardEmulation.CATEGORY_OTHER,
-                            Arrays.asList("A0000004520001", "D4100000030001", "D4100000140001"));
+                            Arrays.asList("A0000004520001", "D4100000030001", "D4100000140001")); // 54 티머니, 43 캐시비 AID 하드 코딩
                 } else {
                     emulation.removeAidsForService(serviceName(), CardEmulation.CATEGORY_OTHER);
                 }
@@ -529,7 +529,7 @@ public class MainActivity extends Activity {
     }
 
     private String kindLabel() {
-        return CardStore.cashbee() ? "43 캐시비" : "54 티머니";
+        return CardStore.cashbee() ? "43 캐시비" : "54 티머니"; // 화면 문구 하드 코딩
     }
 
     private ComponentName serviceName() {

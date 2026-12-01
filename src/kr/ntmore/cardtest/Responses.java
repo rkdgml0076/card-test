@@ -26,7 +26,7 @@ public final class Responses {
         if (ins == 0xA4) {
             return select(p1, data(apdu));
         }
-        if ((apdu[0] & 0xFF) == 0x90 && (ins == 0x4C || ins == 0x5C)) {
+        if ((apdu[0] & 0xFF) == 0x90 && (ins == 0x4C || ins == 0x5C)) { // 54 티머니 90 4C, 43 캐시비 90 5C 하드 코딩
             return new byte[] {0x00, 0x00, 0x00, 0x00, (byte) 0x90, 0x00};
         }
         return NOT_SUPPORTED.clone();
@@ -36,10 +36,10 @@ public final class Responses {
         if (p1 == 0x04 && Hex.same(data, CONFIG_AID)) {
             return config();
         }
-        if (p1 == 0x04 && Hex.same(data, CASHBEE_AID)) {
+        if (p1 == 0x04 && Hex.same(data, CASHBEE_AID)) { // 43 캐시비 AID 하드 코딩
             return CardStore.cashbee() ? purse() : NOT_FOUND.clone();
         }
-        if (p1 == 0x04 && Hex.same(data, TMONEY_AID)) {
+        if (p1 == 0x04 && Hex.same(data, TMONEY_AID)) { // 54 티머니 AID 하드 코딩
             return CardStore.cashbee() ? NOT_FOUND.clone() : purse();
         }
         if (p1 == 0x00 && Hex.same(data, FILE_4200)) {
@@ -55,7 +55,7 @@ public final class Responses {
         byte[] body = concat(
                 tlv(0x50, new byte[] {0x01, 0x00}),
                 tlv(0x47, new byte[] {0x00, 0x07}),
-                tlv(0x43, new byte[] {issuer()}),
+                tlv(0x43, new byte[] {issuer()}), // 태그 0x43은 발행사 자리. MCU 타입 43이 아니다.
                 tlv(0x11, balanceCommand()),
                 tlv(0x4F, purseAid()),
                 tlv(0x12, CardStore.number()),
@@ -65,15 +65,15 @@ public final class Responses {
     }
 
     private static byte issuer() {
-        return CardStore.cashbee() ? CardProfile.ISSUER_CASHBEE : CardProfile.ISSUER_TMONEY;
+        return CardStore.cashbee() ? CardProfile.ISSUER_CASHBEE : CardProfile.ISSUER_TMONEY; // 43 캐시비 0B, 54 티머니 08 하드 코딩
     }
 
     private static byte[] purseAid() {
-        return CardStore.cashbee() ? CASHBEE_AID : TMONEY_AID;
+        return CardStore.cashbee() ? CASHBEE_AID : TMONEY_AID; // 43 캐시비 또는 54 티머니 AID 하드 코딩
     }
 
     private static byte[] balanceCommand() {
-        byte ins = CardStore.cashbee() ? (byte) 0x5C : (byte) 0x4C;
+        byte ins = CardStore.cashbee() ? (byte) 0x5C : (byte) 0x4C; // 43 캐시비 5C, 54 티머니 4C 하드 코딩
         return new byte[] {(byte) 0x90, ins, 0x00, 0x00, 0x04};
     }
 

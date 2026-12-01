@@ -180,7 +180,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="43 캐시비" />
+                android:text="43 캐시비" /> <!-- 43 캐시비 버튼 문구 하드 코딩 -->
 
             <Button
                 android:id="@+id/type54"
@@ -188,7 +188,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:text="54 티머니" />
+                android:text="54 티머니" /> <!-- 54 티머니 버튼 문구 하드 코딩 -->
         </LinearLayout>
 
         <LinearLayout

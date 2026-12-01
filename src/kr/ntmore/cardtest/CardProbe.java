@@ -11,8 +11,8 @@ import java.util.List;
 public final class CardProbe {
     private static final String[][] KNOWN = new String[][] {
             {"CONFIG", "A0000004520001"},
-            {"TMONEY", "D4100000030001"},
-            {"CASHBEE", "D4100000140001"},
+            {"TMONEY", "D4100000030001"}, // 54 티머니 AID 하드 코딩
+            {"CASHBEE", "D4100000140001"}, // 43 캐시비 AID 하드 코딩
             {"PPSE", "325041592E5359532E4444463031"}
     };
 
