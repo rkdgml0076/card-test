@@ -9,7 +9,7 @@
 <br>이미지참고 부탁드립니다.<br>
 <img width="780" height="407" alt="AndroidBuild" src="https://github.com/user-attachments/assets/f81ac910-cce5-4a01-bc8c-39284b92b903" />
 <br>
-- APK 파일 경로: 사용자디렉토리\AndroidStudioProjects\MyApplication\app\build\outputs\apk\debug\app-debug.apk
+- APK 파일 경로: (프로젝트디렉토리)\app\build\outputs\apk\debug\app-debug.apk
 
 
 ## Ver 1.0 / 캐시비·티머니 테스트 카드
